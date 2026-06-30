@@ -1,32 +1,28 @@
 let books;
 
 async function renderBooks(filter) {
-  const booksWrapper = document.querySelector(".books");
+  const booksWrapper = document.querySelector('.books');
 
   booksWrapper.classList += ' books__loading'
 
-  if (!books) {
-    books = await getBooks();
+ if (!books) {
+    books = await getBooks()
   }
   
   booksWrapper.classList.remove('books__loading')
 
   if (filter === "LOW_TO_HIGH") {
-    books.sort(
-      (a, b) =>
-        (a.salePrice || a.originalPrice) - (b.salePrice || b.originalPrice)
-    );
-  } else if (filter === "HIGH_TO_LOW") {
-    books.sort(
-      (a, b) =>
-        (b.salePrice || b.originalPrice) - (a.salePrice || a.originalPrice)
-    );
-  } else if (filter === "RATING") {
-    books.sort((a, b) => b.rating - a.rating);
+  books.sort((a, b) => a.originalPrice - b.originalPrice)
+  }
+  else if (filter=== "HIGH_TO_LOW") {
+    books.sort((a, b)=> b.originalPrice - a.originalPrice)
+  }
+  else if (filter === "RATING") {
+    books.sort((a, b)=> b.rating - a.rating)
   }
 
-  const booksHtml = books
-    .map((book) => {
+
+  const booksHtml = books.map((book) => {
       return `<div class="book">
     <figure class="book__img--wrapper">
       <img class="book__img" src="${book.url}" alt="">
@@ -93,7 +89,7 @@ function getBooks() {
           title: "Atomic Habits",
           url: "assets/atomic habits.jpg",
           originalPrice: 39,
-          salePrice: null,
+          salePrice: 15,
           rating: 5,
         },
         {
@@ -150,7 +146,7 @@ function getBooks() {
           url: "assets/book-6.jpeg",
           originalPrice: 35,
           salePrice: null,
-          rating: 2,
+          rating: 4,
         },
         {
           id: 10,
