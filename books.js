@@ -3,10 +3,11 @@ let books;
 async function renderBooks(filter) {
   const booksWrapper = document.querySelector('.books');
 
+
   booksWrapper.classList += ' books__loading'
 
  if (!books) {
-    books = await getBooks()
+   books = await getBooks()
   }
   
   booksWrapper.classList.remove('books__loading')
@@ -121,14 +122,14 @@ function getBooks() {
           title: "Rich Dad Poor Dad",
           url: "assets/book-3.jpeg",
           originalPrice: 70,
-          salePrice: 12.5,
+          salePrice: 32.5,
           rating: 5,
         },
         {
           id: 7,
           title: "Cashflow Quadrant",
           url: "assets/book-4.jpeg",
-          originalPrice: 11,
+          originalPrice: 21,
           salePrice: 10,
           rating: 4,
         },
@@ -145,7 +146,7 @@ function getBooks() {
           title: "The 5 Second Rule",
           url: "assets/book-6.jpeg",
           originalPrice: 35,
-          salePrice: null,
+          salePrice: 19,
           rating: 4,
         },
         {
@@ -153,7 +154,7 @@ function getBooks() {
           title: "Your Next Five Moves",
           url: "assets/book-7.jpg",
           originalPrice: 40,
-          salePrice: null,
+          salePrice: 21,
           rating: 4,
         },
         {
@@ -161,7 +162,7 @@ function getBooks() {
           title: "Mastery",
           url: "assets/book-8.jpeg",
           originalPrice: 30,
-          salePrice: null,
+          salePrice: 15,
           rating: 4.5,
         },
       ]);
